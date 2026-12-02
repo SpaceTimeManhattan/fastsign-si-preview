@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FastSign.si — Super Intelligence sign design</title>
+<meta name="description" content="FastSign.si is a Super Intelligence (SI) sign-making brand. Type your sign text, pick a style, colors and size, preview it live and download it as a PNG.">
+<meta name="theme-color" content="#1f6f7a">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/fastsign-si-favicon-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FastSign.si — Super Intelligence sign design">
+<meta property="og:description" content="Describe the sign you need. Preview it live. Download it.">
+<meta property="og:image" content="assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/AbrilFatface-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#design">Skip to the design tool</a>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="FastSign.si home">
+    <img src="assets/fastsign-si-logo-transparent-640.png" width="56" height="56" alt="FastSign.si retro marquee sign logo">
+    <span>FastSign<em>.si</em></span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#design">Design my sign</a>
+    <a href="#how">How it works</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="bulbs" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Super Intelligence sign-making</p>
+        <h1>Tell us the sign.<br><span>SI lights it up.</span></h1>
+        <p class="lede">Type what your sign should say, pick a style, colors and size, and watch it appear instantly. Happy with it? Download it as a PNG.</p>
+        <div class="cta">
+          <a class="btn primary" href="#design">Design my sign</a>
+          <a class="btn ghost" href="#how">How it works</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/fastsign-si-logo-master-640.png" width="520" height="520" alt="FastSign.si logo: a retro marquee sign with a lightbulb">
+      </div>
+    </div>
+  </section>
+
+  <section id="design" class="design" aria-labelledby="design-h">
+    <div class="wrap">
+      <p class="eyebrow">The tool</p>
+      <h2 id="design-h">Design my sign</h2>
+      <p class="sub">Everything runs right in your browser. Nothing you type is uploaded or stored.</p>
+
+      <div class="studio">
+        <form class="controls" id="controls" onsubmit="return false" autocomplete="off">
+
+          <fieldset class="assist">
+            <legend>1 · Describe it <span class="tag">SI assist</span></legend>
+            <label for="brief" class="sr">Describe the sign you need</label>
+            <div class="row">
+              <input id="brief" type="text" maxlength="120" placeholder="e.g. a cozy neon-style sign for my coffee shop">
+              <button type="button" id="suggest" class="btn small">Suggest a design</button>
+            </div>
+            <p class="hint" id="suggest-note" aria-live="polite">Optional. SI reads your description and picks a starting style and colors. You stay in control of everything below.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>2 · Sign text</legend>
+            <label for="text">Main text <small>(Enter adds a line, up to 3)</small></label>
+            <textarea id="text" rows="2" maxlength="60">Fresh Coffee</textarea>
+            <label for="tagline">Small line underneath <small>(optional)</small></label>
+            <input id="tagline" type="text" maxlength="40" value="Open daily">
+          </fieldset>
+
+          <fieldset>
+            <legend>3 · Style</legend>
+            <div class="styles" role="radiogroup" aria-label="Sign style">
+              <label class="chip"><input type="radio" name="style" value="retro" checked><span>Retro marquee</span></label>
+              <label class="chip"><input type="radio" name="style" value="modern"><span>Modern</span></label>
+              <label class="chip"><input type="radio" name="style" value="bold"><span>Bold</span></label>
+              <label class="chip"><input type="radio" name="style" value="minimal"><span>Minimal</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>4 · Colors</legend>
+            <div class="palettes" id="palettes" role="group" aria-label="Color presets"></div>
+            <div class="pickers">
+              <label>Background <input type="color" id="c-bg" value="#1f6f7a"></label>
+              <label>Lettering <input type="color" id="c-text" value="#fbf3e3"></label>
+              <label>Accent <input type="color" id="c-accent" value="#d9594b"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>5 · Size</legend>
+            <div class="styles" role="radiogroup" aria-label="Sign shape and size">
+              <label class="chip"><input type="radio" name="size" value="4:1"><span>Banner 4∶1</span></label>
+              <label class="chip"><input type="radio" name="size" value="3:1"><span>Wide 3∶1</span></label>
+              <label class="chip"><input type="radio" name="size" value="2:1" checked><span>Standard 2∶1</span></label>
+              <label class="chip"><input type="radio" name="size" value="1:1"><span>Square 1∶1</span></label>
+            </div>
+            <p class="hint">Shapes set the proportions. The PNG downloads at 2400 pixels wide, ready to scale for print.</p>
+          </fieldset>
+        </form>
+
+        <div class="preview">
+          <div class="frame">
+            <canvas id="sign" width="2400" height="1200" role="img" aria-label="Live preview of your sign"></canvas>
+          </div>
+          <div class="actions">
+            <button type="button" id="download" class="btn primary">Download PNG</button>
+            <button type="button" id="shuffle" class="btn ghost">Try another palette</button>
+          </div>
+          <p class="hint" id="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <p class="eyebrow">Simple on purpose</p>
+      <h2 id="how-h">How it works</h2>
+      <ol class="steps">
+        <li><span class="num">1</span><h3>Describe it</h3><p>Say what the sign is for, or just type the words you want on it. SI can suggest a style and colors to start from.</p></li>
+        <li><span class="num">2</span><h3>Shape it</h3><p>Choose retro marquee, modern, bold or minimal. Set your colors and the proportions, and see every change live.</p></li>
+        <li><span class="num">3</span><h3>Take it</h3><p>Download your design as a high-resolution PNG, ready to share, proof or hand to a sign maker.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <div class="wrap narrow">
+      <h2 id="contact-h">Get in touch</h2>
+      <p class="placeholder"><strong>[Placeholder]</strong> Contact details and ordering information are coming soon. This section is intentionally left blank until a real contact address is confirmed.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="bulbs" aria-hidden="true"></div>
+  <div class="wrap foot">
+    <img src="assets/fastsign-si-favicon-512.png" width="48" height="48" alt="">
+    <p><strong>FastSign.si</strong> is a product of <strong>Unified Field Systems LLC (U.F.S.)</strong><br>Founded by Jered McClain.</p>
+    <p class="small">© 2026 Unified Field Systems LLC. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
