@@ -197,7 +197,7 @@
     return { lines: lines, tag: elTag.value.trim(), style: radio("style"), bg: elBg.value, text: elFg.value, accent: elAc.value, W: OUT_W, H: Math.round(OUT_W / ratio) };
   }
   var raf = 0;
-  function schedule() { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+  function schedule() { clearTimeout(raf); raf = setTimeout(draw, 16); }
   function draw() {
     var o = state();
     if (canvas.width !== o.W || canvas.height !== o.H) { canvas.width = o.W; canvas.height = o.H; }
